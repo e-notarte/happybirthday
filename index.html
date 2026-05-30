@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🌸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffe4ec,#ffd6e7,#fff0f5);
+    overflow:hidden;
+}
+
+.card{
+    background:rgba(255,255,255,.8);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    width:90%;
+    max-width:600px;
+    box-shadow:0 15px 40px rgba(255,105,180,.2);
+}
+
+h1{
+    color:#ff5c8a;
+    margin-bottom:15px;
+}
+
+p{
+    color:#666;
+    margin-bottom:20px;
+}
+
+button{
+    border:none;
+    padding:14px 30px;
+    border-radius:50px;
+    background:#ff7ca8;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+#surprise{
+    display:none;
+    margin-top:20px;
+}
+
+.bouquet{
+    font-size:120px;
+    animation:float 2s infinite alternate;
+}
+
+.message{
+    margin-top:15px;
+    font-size:22px;
+    color:#ff4d88;
+    font-weight:600;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-15px);
+    }
+}
+
+.petal{
+    position:absolute;
+    top:-20px;
+    animation:fall linear infinite;
+    opacity:.8;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <h1>🎂 Happy Birthday! 🎂</h1>
+
+    <p>
+        I have a little surprise for you...
+    </p>
+
+    <button onclick="showGift()">
+        Open Gift 🎁
+    </button>
+
+    <div id="surprise">
+
+        <div class="bouquet">
+            💐
+        </div>
+
+        <div class="message">
+            A beautiful bouquet just for you! 🌸
+        </div>
+
+        <p style="margin-top:15px;">
+            Wishing you happiness, good health,
+            and all the success you deserve.
+            Happy Birthday! 🎉💕
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+function showGift(){
+
+    document.getElementById("surprise").style.display="block";
+
+    createPetals();
+}
+
+function createPetals(){
+
+    for(let i=0;i<40;i++){
+
+        let petal=document.createElement("div");
+
+        petal.innerHTML="🌸";
+        petal.classList.add("petal");
+
+        petal.style.left=Math.random()*100+"vw";
+
+        petal.style.animationDuration=
+            (Math.random()*4+3)+"s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(()=>{
+            petal.remove();
+        },7000);
+    }
+}
+
+</script>
+
+</body>
+</html>
